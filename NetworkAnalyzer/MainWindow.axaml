@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="NetworkAnalyzer.MainWindow"
+        x:CompileBindings="False"
+        Title="Анализатор сетевых подключений" Width="900" Height="750">
+    <Grid RowDefinitions="*, *">
+        
+        <Border Grid.Row="0" Margin="10" BorderBrush="LightGray" BorderThickness="1" Padding="10">
+            <Grid ColumnDefinitions="300, *">
+                <ListBox Name="InterfacesList" Grid.Column="0" SelectionChanged="OnInterfaceSelected" Margin="0,0,10,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                
+                <TextBox Name="InterfaceDetails" Grid.Column="1" IsReadOnly="True" 
+                         TextWrapping="Wrap" AcceptsReturn="True" FontFamily="Monospace"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Margin="10" BorderBrush="LightGray" BorderThickness="1" Padding="10">
+            <Grid RowDefinitions="Auto, Auto, *">
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <TextBox Name="UrlTextBox" Width="450" Watermark="Введите URL (например, https://example.com)"/>
+                    <Button Content="Анализ и Ping" Click="OnAnalyzeUrlClick" Background="LightBlue"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+                    <TextBlock Text="История проверок:" VerticalAlignment="Center"/>
+                    <ComboBox Name="HistoryCombo" Width="400" SelectionChanged="OnHistorySelected"/>
+                </StackPanel>
+                
+                <TextBox Name="UrlDetails" Grid.Row="2" IsReadOnly="True" 
+                         TextWrapping="Wrap" AcceptsReturn="True" FontFamily="Monospace"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
